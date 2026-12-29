@@ -12,8 +12,8 @@ param environment string
 param projectName string = 'linux-vm-ssh-nsg'
 
 @secure()
-@description('VM admin password. Set via: azd env set VM_ADMIN_PASSWORD <value>')
-param vmAdminPassword string
+@description('SSH public key for passwordless administrator access.')
+param vmAdminPublicKey string
 
 @description('VM admin username')
 param vmAdminUsername string = 'azureadmin'
@@ -69,7 +69,7 @@ module virtualMachine 'modules/virtual-machine.bicep' = {
     tags: tags
     subnetId: networking.outputs.subnetId
     pipResourceId: networking.outputs.pipResourceId
-    adminPassword: vmAdminPassword
+    adminPublicKey: vmAdminPublicKey
     adminUsername: vmAdminUsername
   }
 }

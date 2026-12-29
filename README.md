@@ -24,18 +24,20 @@ A foundational Azure IaaS demo deploying a single Ubuntu Linux VM behind a Netwo
 - [Azure Developer CLI (`azd`)](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd)
 - [Azure CLI (`az`)](https://learn.microsoft.com/cli/azure/install-azure-cli)
 - An Azure subscription with Contributor access
+- An SSH public key (for example, `~/.ssh/id_ed25519.pub`)
 
 ## Deploy
 
 ```bash
 mkdir linux-vm-ssh-nsg && cd linux-vm-ssh-nsg
 azd init -t <your-repo-url>
+azd env set AZURE_SSH_PUBLIC_KEY "$(cat ~/.ssh/id_ed25519.pub)"
 azd up
 ```
 
 ## What Gets Deployed
 
-- **Linux VM** — Ubuntu 24.04 LTS on Standard_B2s with system-assigned managed identity
+- **Linux VM** — Ubuntu 24.04 LTS on Standard_B2s with system-assigned managed identity and SSH public-key authentication
 - **Virtual Network** — 10.0.0.0/16 with a workload subnet (10.0.1.0/24)
 - **Network Security Group** — Subnet-level NSG with inbound SSH (TCP 22) allow rule
 - **Public IP** — Standard SKU static IPv4 address for SSH access
