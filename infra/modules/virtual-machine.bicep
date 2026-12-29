@@ -17,8 +17,8 @@ param subnetId string
 param pipResourceId string
 
 @secure()
-@description('VM admin password')
-param adminPassword string
+@description('SSH public key')
+param adminPublicKey string
 
 @description('VM admin username')
 param adminUsername string = 'azureadmin'
@@ -61,9 +61,16 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
     osProfile: {
       computerName: vmName
       adminUsername: adminUsername
-      adminPassword: adminPassword
       linuxConfiguration: {
-        disablePasswordAuthentication: false
+        disablePasswordAuthentication: true
+        ssh: {
+          publicKeys: [
+            {
+              path: '/home/${adminUsername}/.ssh/authorized_keys'
+              keyData: adminPublicKey
+            }
+          ]
+        }
         provisionVMAgent: true
       }
     }
